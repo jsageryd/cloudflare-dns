@@ -9,6 +9,9 @@ Updates Cloudflare DNS A records with current public IP.
 ### Install
 1. `go install github.com/jsageryd/cloudflare-dns@latest`
 
+### Windows
+Run `go build` in the checkout to build `cloudflare-dns.exe`. Set `CF_API_KEY` and `CF_API_EMAIL` in the environment before running `.\cloudflare-dns.exe domain.tld`. Status messages go to standard error on Windows.
+
 ### Build for Raspberry 2
 1. `GOOS=linux GOARCH=arm GOARM=7 go build`
 
