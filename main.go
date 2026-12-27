@@ -3,7 +3,6 @@ package main
 import (
 	"context"
 	"fmt"
-	"log/syslog"
 	"os"
 	"time"
 )
@@ -37,7 +36,7 @@ func main() {
 
 	fetchDNSARecordsF := cf.fetchDNSARecordsFuture(ctx, domains...)
 
-	sl, err := syslog.New(0, "cloudflare-dns")
+	logInfo, err := newInfoLogger()
 	if err != nil {
 		fmt.Println(err)
 		os.Exit(1)
@@ -61,7 +60,7 @@ func main() {
 			forUpdate = append(forUpdate, r)
 			continue
 		}
-		sl.Info(fmt.Sprintf("[%s] no change\n", r.ZoneName))
+		logInfo(fmt.Sprintf("[%s] no change\n", r.ZoneName))
 	}
 
 	for _, r := range forUpdate {
@@ -72,6 +71,6 @@ func main() {
 			fmt.Println(err)
 			continue
 		}
-		sl.Info(fmt.Sprintf("[%s] %s -> %s\n", r.ZoneName, oldIP, r.Content))
+		logInfo(fmt.Sprintf("[%s] %s -> %s\n", r.ZoneName, oldIP, r.Content))
 	}
 }
